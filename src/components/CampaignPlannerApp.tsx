@@ -511,8 +511,8 @@ export function CampaignPlannerApp() {
         ) : (
           <div className="space-y-6">
             {/* Campaign Switcher + Workflow Stepper */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2.5 min-w-0">
                 {campaigns.length > 0 && (
                   <select
                     aria-label="Select campaign"
@@ -531,7 +531,7 @@ export function CampaignPlannerApp() {
                         );
                       }
                     }}
-                    className="rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm font-medium text-[#13294B] focus:outline-none focus:border-[#1D4ED8]"
+                    className="max-w-xs truncate rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm font-medium text-[#13294B] focus:outline-none focus:border-[#1D4ED8]"
                   >
                     {campaigns.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -546,7 +546,7 @@ export function CampaignPlannerApp() {
                     setActiveCampaignId(null);
                     setViewStep('brief');
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm font-medium text-[#13294B] hover:bg-[#F1F5F9] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm font-medium text-[#13294B] hover:bg-[#F1F5F9] cursor-pointer shrink-0"
                 >
                   <Plus className="w-4 h-4" />
                   New brief
@@ -554,7 +554,10 @@ export function CampaignPlannerApp() {
               </div>
 
               {/* 4-step sequential workflow navigation */}
-              <nav aria-label="Campaign workflow steps" className="flex items-center gap-1.5 overflow-x-auto">
+              <nav
+                aria-label="Campaign workflow steps"
+                className="flex flex-wrap items-center gap-1.5 shrink-0"
+              >
                 {steps.map((step) => {
                   const isActive = viewStep === step.id;
                   return (

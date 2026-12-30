@@ -156,6 +156,15 @@ export function DraftsStep({
     });
   }
 
+  async function handleRegenerate(assetId: string) {
+    await onRegenerateAsset(assetId);
+    setServerErrors((prev) => {
+      const next = { ...prev };
+      delete next[assetId];
+      return next;
+    });
+  }
+
   async function handleApprove(assetId: string) {
     const res = await onApproveAsset(assetId);
     if (!res.ok) {
@@ -376,7 +385,7 @@ export function DraftsStep({
                         <button
                           type="button"
                           disabled={isLaunched || isBusy}
-                          onClick={() => onRegenerateAsset(ad.id)}
+                          onClick={() => handleRegenerate(ad.id)}
                           className="inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded border border-[#CBD5E1] bg-white text-[#13294B] hover:bg-[#F1F5F9] disabled:opacity-40 cursor-pointer"
                         >
                           <RefreshCw className={`w-3.5 h-3.5 ${isBusy ? 'animate-spin' : ''}`} />
@@ -547,7 +556,7 @@ export function DraftsStep({
                     <button
                       type="button"
                       disabled={isLaunched || busyAssetId === lp.id}
-                      onClick={() => onRegenerateAsset(lp.id)}
+                      onClick={() => handleRegenerate(lp.id)}
                       className="inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded border border-[#CBD5E1] bg-white text-[#13294B] hover:bg-[#F1F5F9] disabled:opacity-40 cursor-pointer"
                     >
                       <RefreshCw
@@ -721,7 +730,7 @@ export function DraftsStep({
                     <button
                       type="button"
                       disabled={isLaunched || busyAssetId === form.id}
-                      onClick={() => onRegenerateAsset(form.id)}
+                      onClick={() => handleRegenerate(form.id)}
                       className="inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded border border-[#CBD5E1] bg-white text-[#13294B] hover:bg-[#F1F5F9] disabled:opacity-40 cursor-pointer"
                     >
                       <RefreshCw
